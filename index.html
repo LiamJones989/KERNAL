@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d14">
+    <title>K.E.R.N.E.L. | Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>K.E.R.N.E.L.</h2>
+                <span>HOME SYSTEMS</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-item active">
+                <span class="nav-icon">◈</span> Overview
+            </a>
+            <a href="#server" class="nav-item">
+                <span class="nav-icon">▣</span> Server Monitor
+            </a>
+            <a href="#network" class="nav-item">
+                <span class="nav-icon">⌘</span> Network
+            </a>
+            <a href="#activity" class="nav-item">
+                <span class="nav-icon">◷</span> Activity Logs
+            </a>
+        </nav>
+
+        <div class="nav-label">SYSTEM</div>
+
+        <nav class="navigation">
+            <a href="#ai" class="nav-item">
+                <span class="nav-icon">✳</span> AI Engine
+            </a>
+            <a href="#modules" class="nav-item">
+                <span class="nav-icon">▦</span> Modules
+            </a>
+            <a href="#settings" class="nav-item">
+                <span class="nav-icon">⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-card-top">
+                    <span class="status-dot online" id="sidebarDot"></span>
+                    <span>SYSTEM MONITOR</span>
+                </div>
+                <p id="sidebarStatus">Initializing...</p>
+                <small>K.E.R.N.E.L. CORE v1.0</small>
+            </div>
+            <div class="sidebar-footer">PERSONAL HOME INFRASTRUCTURE</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">K.E.R.N.E.L. <span>/</span> Overview</div>
+                <h1>Command Center</h1>
+                <p class="subtitle">Your home infrastructure at a glance.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="clock-container">
+                    <span id="clock">--:--:--</span>
+                    <small id="date">Loading date...</small>
+                </div>
+                <button class="refresh-button" id="refreshButton">
+                    ↻ <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- SYSTEM STATUS -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LIVE MONITORING</span>
+                    <h2>System Overview</h2>
+                </div>
+                <span class="live-indicator"><span></span> LIVE</span>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="status-card server-card" id="server">
+                    <div class="card-heading">
+                        <span>HOME WEB SERVER</span>
+                        <span class="card-symbol">▣</span>
+                    </div>
+
+                    <div class="server-status-row">
+                        <div>
+                            <div class="server-status" id="serverStatus">CHECKING</div>
+                            <p id="serverDescription">Connecting to your server...</p>
+                        </div>
+                        <div class="server-indicator" id="serverIndicator"></div>
+                    </div>
+
+                    <div class="card-divider"></div>
+
+                    <div class="card-bottom">
+                        <span>RESPONSE TIME</span>
+                        <strong id="responseTime">-- ms</strong>
+                    </div>
+                    <div class="card-bottom">
+                        <span>LAST CHECK</span>
+                        <strong id="lastCheck">--</strong>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <div class="card-heading">
+                        <span>CPU UTILIZATION</span>
+                        <span class="card-symbol">◉</span>
+                    </div>
+                    <div class="metric-value" id="cpuUsage">--<small>%</small></div>
+                    <div class="progress-track">
+                        <div class="progress-fill green" id="cpuBar"></div>
+                    </div>
+                    <p class="metric-description" id="cpuDescription">Waiting for system data</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="card-heading">
+                        <span>MEMORY USAGE</span>
+                        <span class="card-symbol">▤</span>
+                    </div>
+                    <div class="metric-value" id="ramUsage">--<small>%</small></div>
+                    <div class="progress-track">
+                        <div class="progress-fill blue" id="ramBar"></div>
+                    </div>
+                    <p class="metric-description" id="ramDescription">Waiting for system data</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="card-heading">
+                        <span>SERVER UPTIME</span>
+                        <span class="card-symbol">◷</span>
+                    </div>
+                    <div class="metric-value uptime-value" id="uptime">--</div>
+                    <p class="metric-description">Time since last system boot</p>
+                    <div class="uptime-status">
+                        <span class="status-dot online"></span>
+                        System uptime monitor
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INFRASTRUCTURE -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INFRASTRUCTURE</span>
+                    <h2>Server Information</h2>
+                </div>
+            </div>
+
+            <div class="info-grid">
+
+                <div class="panel">
+                    <div class="panel-title">
+                        <span>SERVER DETAILS</span>
+                        <span class="panel-icon">▣</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Hostname</span>
+                        <strong id="hostname">Home Server</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>IP Address</span>
+                        <strong id="ipAddress">Not available</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Operating System</span>
+                        <strong id="operatingSystem">Not available</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Server Port</span>
+                        <strong id="serverPort">Current connection</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Connection</span>
+                        <strong id="connectionType">Checking...</strong>
+                    </div>
+                </div>
+
+                <div class="panel" id="network">
+                    <div class="panel-title">
+                        <span>NETWORK STATUS</span>
+                        <span class="panel-icon">⌘</span>
+                    </div>
+
+                    <div class="network-status">
+                        <div class="network-icon">⌘</div>
+                        <div>
+                            <strong id="networkStatus">Checking network</strong>
+                            <p id="networkDescription">Checking browser connectivity</p>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Internet Connectivity</span>
+                        <strong id="internetStatus">Checking...</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Dashboard Connection</span>
+                        <strong id="dashboardStatus">Active</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Last Server Response</span>
+                        <strong id="networkResponse">--</strong>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LOWER PANELS -->
+        <section class="lower-grid">
+
+            <div class="panel activity-panel" id="activity">
+                <div class="panel-title">
+                    <span>RECENT ACTIVITY</span>
+                    <span class="panel-tag">SYSTEM LOG</span>
+                </div>
+
+                <div class="activity-list" id="activityList">
+                    <div class="activity-item">
+                        <span class="activity-dot"></span>
+                        <div>
+                            <strong>Dashboard initialized</strong>
+                            <p>Waiting for first server connection.</p>
+                        </div>
+                        <time>NOW</time>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel ai-panel" id="ai">
+                <div class="panel-title">
+                    <span>AI ENGINE</span>
+                    <span class="panel-tag">PLACEHOLDER</span>
+                </div>
+
+                <div class="ai-icon">✳</div>
+                <h3>K.E.R.N.E.L. Intelligence</h3>
+                <p>Your personal AI infrastructure assistant.</p>
+
+                <div class="ai-status">
+                    <span class="status-dot warning" id="aiDot"></span>
+                    <span id="aiStatus">AI integration pending</span>
+                </div>
+
+                <button class="disabled-button" disabled>AI CONTROLS COMING SOON</button>
+            </div>
+
+        </section>
+
+        <!-- MODULES -->
+        <section class="section modules-section" id="modules">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">EXPAND YOUR SYSTEM</span>
+                    <h2>System Modules</h2>
+                </div>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card">
+                    <span>◉</span>
+                    <strong>Security Cameras</strong>
+                    <small>Coming soon</small>
+                </div>
+                <div class="module-card">
+                    <span>⌂</span>
+                    <strong>Smart Home</strong>
+                    <small>Coming soon</small>
+                </div>
+                <div class="module-card">
+                    <span>▤</span>
+                    <strong>Storage Manager</strong>
+                    <small>Coming soon</small>
+                </div>
+                <div class="module-card">
+                    <span>⚡</span>
+                    <strong>Automation</strong>
+                    <small>Coming soon</small>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer" id="settings">
+            <span>K.E.R.N.E.L. HOME SYSTEMS</span>
+            <span>COMMAND CENTER v1.0.0</span>
+            <span>BUILT FOR YOUR HOME</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
